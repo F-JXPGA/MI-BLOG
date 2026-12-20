@@ -794,6 +794,27 @@ function renderEntryThreads(data, targetList = entriesList) {
   const entryIds = new Set(data.map((entry) => entry.id));
   const roots = data.filter((entry) => entry.parent_id === null || !entryIds.has(entry.parent_id));
   for (const root of roots) {
+    if (isMessagePanel) {
+      const descendants = [];
+      const visited = new Set([root.id]);
+      const pending = [...(childrenByParent.get(root.id) ?? [])].reverse();
+      while (pending.length > 0) {
+        const child = pending.pop();
+        if (visited.has(child.id)) continue;
+        visited.add(child.id);
+        descendants.push(child);
+        const nestedChildren = childrenByParent.get(child.id) ?? [];
+        for (let index = nestedChildren.length - 1; index >= 0; index--) {
+          pending.push(nestedChildren[index]);
+        }
+      }
+
+      const flatThread = new Map();
+      if (descendants.length > 0) flatThread.set(root.id, descendants);
+      targetList.append(makeEntry(root, flatThread));
+      continue;
+    }
+
     targetList.append(makeEntry(root, childrenByParent));
   }
 }
