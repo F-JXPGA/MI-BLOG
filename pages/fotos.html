@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f4f2" />
+    <title>Mis fotos de ejemplo</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script type="module" src="../assets/js/gallery.js"></script>
+    <script type="module" src="../assets/js/community.js?v=20261104-public"></script>
+  </head>
+  <body class="gallery-body">
+    <main class="gallery-page">
+      <section class="carousel" aria-label="Carrusel de fotos" aria-roledescription="carrusel">
+        <img
+          class="carousel-image"
+          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"
+          alt="Lago rodeado de montañas y árboles"
+        />
+        <div class="carousel-caption" aria-live="polite">
+          <h2 class="carousel-title">Entre montañas</h2>
+          <p class="carousel-description">Un lugar tranquilo para respirar y disfrutar.</p>
+          <time class="carousel-date">Fecha de ejemplo · 2024</time>
+        </div>
+        <button class="carousel-control carousel-control-previous" type="button" aria-label="Foto anterior">‹</button>
+        <button class="carousel-control carousel-control-next" type="button" aria-label="Foto siguiente">›</button>
+        <div class="carousel-footer">
+          <span class="carousel-count" aria-live="polite">1 / 3</span>
+          <div class="carousel-dots" aria-label="Seleccionar foto">
+            <button class="carousel-dot" type="button" aria-label="Mostrar foto 1" aria-current="true"></button>
+            <button class="carousel-dot" type="button" aria-label="Mostrar foto 2" aria-current="false"></button>
+            <button class="carousel-dot" type="button" aria-label="Mostrar foto 3" aria-current="false"></button>
+          </div>
+        </div>
+      </section>
+
+      <p class="gallery-subtitle">Algunos lugares bonitos para empezar.</p>
+
+      <section class="stories-section" aria-label="Historias">
+        <p class="stories-description">Recuerdos cortitos para ver con calma.</p>
+        <div class="stories-grid">
+          <button
+            class="story-card"
+            type="button"
+            data-story="0"
+            aria-label="Abrir la historia Un día en la naturaleza"
+            style="--story-cover: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=85')"
+          >
+            <span class="story-cover-ring"><span class="story-cover-inner"></span></span>
+            <span class="story-name">Naturaleza</span>
+            <span class="story-caption">Un día en la naturaleza</span>
+          </button>
+          <button
+            class="story-card"
+            type="button"
+            data-story="1"
+            aria-label="Abrir la historia Flores y detalles"
+            style="--story-cover: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=85')"
+          >
+            <span class="story-cover-ring"><span class="story-cover-inner"></span></span>
+            <span class="story-name">Detalles</span>
+            <span class="story-caption">Flores y detalles</span>
+          </button>
+          <button
+            class="story-card"
+            type="button"
+            data-story="2"
+            aria-label="Abrir la historia Escapada al mar"
+            style="--story-cover: url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=85')"
+          >
+            <span class="story-cover-ring"><span class="story-cover-inner"></span></span>
+            <span class="story-name">Escapadas</span>
+            <span class="story-caption">Escapada al mar</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="messages-section community-panel" data-table="messages" data-kind="mensaje" aria-labelledby="messages-title">
+        <div class="messages-heading">
+          <p class="page-eyebrow">UN ESPACIO PARA COMPARTIR</p>
+          <h2 id="messages-title">Mensajes</h2>
+          <p>Comparte mensajes y responde a otras personas. Todos pueden leer la conversación.</p>
+        </div>
+        <section class="auth-panel" id="auth-panel" aria-labelledby="auth-title" hidden>
+          <h2 id="auth-title">Inicia sesión</h2>
+          <p id="auth-description">Usa tu cuenta para dejar un mensaje.</p>
+          <form class="auth-form" id="auth-form">
+            <label for="auth-email">Correo electrónico</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required />
+            <div class="username-field" id="username-field" hidden>
+              <label for="auth-username">Nombre de usuario</label>
+              <input id="auth-username" name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]+" autocomplete="username" placeholder="tu_nombre" />
+              <small>Usa de 3 a 24 letras, números, puntos, guiones o guiones bajos.</small>
+            </div>
+            <label for="auth-password">Contraseña</label>
+            <input id="auth-password" name="password" type="password" minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres" required />
+            <button class="submit-button" id="auth-submit" type="submit">Iniciar sesión</button>
+          </form>
+          <button class="auth-toggle" id="auth-toggle" type="button">¿Primera vez? Crear cuenta</button>
+          <button class="auth-resend" id="auth-resend" type="button" hidden>Reenviar correo de confirmación</button>
+          <p class="form-status" id="auth-status" role="status" aria-live="polite"></p>
+        </section>
+        <form class="comment-form community-post-form" id="community-form">
+          <p id="post-as" class="post-as" hidden></p>
+          <label for="post-content">Tu mensaje</label>
+          <div class="message-composer">
+            <textarea id="post-content" name="content" maxlength="1000" rows="4" placeholder="Escribe un mensaje..." required></textarea>
+            <button class="submit-button message-submit" id="post-submit" type="submit" aria-label="Publicar mensaje" hidden>
+              <span class="message-submit-label">Publicar mensaje</span>
+              <svg class="message-submit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="M21 3 10.5 13.5M21 3l-6.7 18-3.8-7.5L3 9.7 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="form-footer" hidden>
+            <span id="replying-to" class="replying-to" hidden></span>
+            <button id="cancel-reply" class="cancel-reply" type="button" hidden>Cancelar respuesta</button>
+            <div class="community-signed-in" id="community-signed-in" hidden>
+              <span id="community-user"></span>
+              <button class="cancel-reply" id="sign-out" type="button">Cerrar sesión</button>
+            </div>
+          </div>
+          <p class="form-status" id="post-status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <div class="comments-heading">
+          <h3>Mensajes de la comunidad <span id="entry-count">0</span></h3>
+        </div>
+        <div class="comments-list" id="entries-list" aria-live="polite">
+          <p class="comments-placeholder">Los mensajes aparecerán aquí.</p>
+        </div>
+        <div class="messages-pagination" id="messages-pagination" hidden>
+          <button class="cancel-reply" id="load-more-messages" type="button">Cargar más mensajes</button>
+        </div>
+      </section>
+
+      <dialog class="story-viewer" aria-label="Visor de historias">
+        <div class="story-progress" aria-hidden="true"></div>
+        <img class="story-viewer-image" src="" alt="" />
+        <div class="story-viewer-caption">
+          <p class="story-viewer-title"></p>
+          <p class="story-viewer-description"></p>
+          <time class="story-viewer-date"></time>
+        </div>
+        <button class="story-viewer-close" type="button" aria-label="Cerrar historia">×</button>
+        <button class="story-viewer-control story-viewer-previous" type="button" aria-label="Historia anterior">‹</button>
+        <button class="story-viewer-control story-viewer-next" type="button" aria-label="Siguiente historia">›</button>
+      </dialog>
+
+      <nav class="social-links" aria-label="Mis redes sociales">
+        <a class="social-button" href="https://www.facebook.com/tu-perfil" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+        <a class="social-button" href="https://www.instagram.com/tu-perfil/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+        <a class="social-button" href="https://wa.me/521234567890" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <section class="gallery-admin" id="gallery-admin" aria-labelledby="gallery-admin-title" hidden>
+        <div class="gallery-admin-heading">
+          <p class="page-eyebrow">SOLO ADMINISTRACIÓN</p>
+          <h2 id="gallery-admin-title">Administrar galería</h2>
+          <p>Las herramientas están ocultas para los visitantes.</p>
+        </div>
+        <p class="form-status" id="gallery-admin-status" role="status" aria-live="polite"></p>
+        <details class="gallery-admin-group">
+          <summary>Administrar fotos</summary>
+          <div class="gallery-admin-content">
+            <form class="gallery-admin-form" id="gallery-photo-form">
+              <h3 id="gallery-photo-form-title">Agregar una foto</h3>
+              <input id="gallery-photo-id" type="hidden" />
+              <label for="gallery-photo-file">Imagen</label>
+              <input id="gallery-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required />
+              <small>JPG, PNG, WebP o GIF; máximo 10 MB. Al editar, deja vacío para conservar la imagen actual.</small>
+              <label for="gallery-photo-title">Título</label>
+              <input id="gallery-photo-title" type="text" maxlength="120" required />
+              <label for="gallery-photo-alt">Texto alternativo</label>
+              <input id="gallery-photo-alt" type="text" maxlength="200" required />
+              <label for="gallery-photo-description">Descripción</label>
+              <textarea id="gallery-photo-description" maxlength="1000" rows="3"></textarea>
+              <label for="gallery-photo-date">Fecha visible</label>
+              <input id="gallery-photo-date" type="text" maxlength="80" placeholder="Ej. Octubre de 2026" />
+              <div class="gallery-admin-actions">
+                <button class="submit-button" type="submit" id="gallery-photo-save">Guardar foto</button>
+                <button class="cancel-reply" type="button" id="gallery-photo-cancel" hidden>Cancelar edición</button>
+              </div>
+            </form>
+            <div class="gallery-admin-list">
+              <h3>Fotos publicadas</h3>
+              <div id="gallery-photo-list"></div>
+            </div>
+          </div>
+        </details>
+        <details class="gallery-admin-group">
+          <summary>Administrar historias</summary>
+          <div class="gallery-admin-content">
+            <form class="gallery-admin-form" id="gallery-story-form">
+              <h3 id="gallery-story-form-title">Crear o editar historia</h3>
+              <label for="gallery-story-select">Historia</label>
+              <select id="gallery-story-select">
+                <option value="">Crear una historia nueva</option>
+              </select>
+              <label for="gallery-story-name">Título de la historia</label>
+              <input id="gallery-story-name" type="text" maxlength="120" required />
+              <label for="gallery-story-category">Nombre corto</label>
+              <input id="gallery-story-category" type="text" maxlength="40" required />
+              <label for="gallery-story-photos">Fotos (en el orden que se mostrarán)</label>
+              <select id="gallery-story-photos" multiple required></select>
+              <small>Mantén Ctrl (Windows) o Command (Mac) para seleccionar varias fotos.</small>
+              <div class="gallery-admin-actions">
+                <button class="submit-button" type="submit" id="gallery-story-save">Guardar historia</button>
+                <button class="cancel-reply" type="button" id="gallery-story-delete" hidden>Eliminar historia</button>
+              </div>
+            </form>
+          </div>
+        </details>
+      </section>
+      <a class="comments-invite" href="./comentarios.html">
+        <span>
+          <strong>¿Qué opinas de la página?</strong>
+          <span>Comparte una sugerencia o comentario</span>
+        </span>
+        <span class="comments-invite-arrow" aria-hidden="true">↗</span>
+      </a>
+    </main>
+    <footer class="site-footer">
+      <a class="back-link" href="../index.html">← Volver a la bienvenida</a>
+      <span>Mi espacio</span>
+    </footer>
+  </body>
+</html>

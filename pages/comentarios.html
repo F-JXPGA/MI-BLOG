@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f4f2" />
+    <title>Comentarios — Mi espacio</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script type="module" src="../assets/js/community.js?v=20261104-public"></script>
+  </head>
+  <body class="content-body">
+    <main class="content-main comments-main">
+      <p class="page-eyebrow">OPINIONES</p>
+      <h1 class="comments-page-title">Comentarios sobre la página</h1>
+      <p class="content-intro">Comparte una opinión o sugerencia sobre esta página. Inicia sesión para comentar o responder.</p>
+
+      <section class="community-panel" data-table="comments" data-kind="comentario" aria-label="Comentarios sobre la página">
+        <section class="auth-panel" id="auth-panel" aria-labelledby="auth-title" hidden>
+          <h2 id="auth-title">Inicia sesión</h2>
+          <p id="auth-description">Usa tu cuenta para comentar y responder.</p>
+          <form class="auth-form" id="auth-form">
+            <label for="auth-email">Correo electrónico</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required />
+            <div class="username-field" id="username-field" hidden>
+              <label for="auth-username">Nombre de usuario</label>
+              <input id="auth-username" name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]+" autocomplete="username" placeholder="tu_nombre" />
+              <small>Usa de 3 a 24 letras, números, puntos, guiones o guiones bajos.</small>
+            </div>
+            <label for="auth-password">Contraseña</label>
+            <input id="auth-password" name="password" type="password" minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres" required />
+            <button class="submit-button" id="auth-submit" type="submit">Iniciar sesión</button>
+          </form>
+          <button class="auth-toggle" id="auth-toggle" type="button">¿Primera vez? Crear cuenta</button>
+          <button class="auth-resend" id="auth-resend" type="button" hidden>Reenviar correo de confirmación</button>
+          <p class="form-status" id="auth-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="community-signed-in" id="community-signed-in" hidden>
+          <span id="community-user"></span>
+          <button class="cancel-reply" id="sign-out" type="button">Cerrar sesión</button>
+        </div>
+        <div class="comment-guest-composer" id="comment-guest-composer">
+          <label for="comment-guest-input">Escribe tu comentario</label>
+          <textarea id="comment-guest-input" rows="4" placeholder="Escribe tu comentario..." readonly></textarea>
+        </div>
+        <form class="comment-form community-post-form" id="community-form" hidden>
+          <p id="post-as" class="post-as"></p>
+          <label for="post-content">Tu comentario</label>
+          <div class="message-composer-field">
+            <textarea id="post-content" name="content" maxlength="1000" rows="4" placeholder="¿Qué opinas de la página?" required></textarea>
+            <button class="message-history-button" id="message-history-button" type="button" aria-controls="comments-drawer" aria-expanded="false" aria-label="Ver historial de escritura" title="Historial de escritura" hidden>
+              <span aria-hidden="true">↶</span>
+            </button>
+          </div>
+          <div class="form-footer">
+            <span id="replying-to" class="replying-to" hidden></span>
+            <button id="cancel-reply" class="cancel-reply" type="button" hidden>Cancelar respuesta</button>
+            <button class="submit-button" id="post-submit" type="submit">Publicar comentario <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-status" id="post-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="active-comments-section" aria-labelledby="active-comments-title">
+        <div class="comments-heading active-comments-heading">
+          <h2 id="active-comments-title">Comentarios publicados <span id="active-entry-count">0</span></h2>
+        </div>
+        <div class="comments-list" id="entries-list" aria-live="polite">
+          <p class="comments-placeholder">Los comentarios aparecerán aquí.</p>
+        </div>
+      </section>
+
+      <button class="comments-drawer-toggle" id="comments-drawer-toggle" type="button" aria-controls="comments-drawer" aria-expanded="false" hidden>
+        <span>Eliminados</span>
+        <span id="drawer-entry-count">0</span>
+        <span aria-hidden="true">›</span>
+      </button>
+      <button class="comments-drawer-backdrop" id="comments-drawer-backdrop" type="button" aria-label="Cerrar comentarios" hidden></button>
+      <aside class="comments-drawer" id="comments-drawer" aria-label="Historial de escritura" hidden>
+        <div class="comments-heading">
+          <h2 id="comments-drawer-title">Historial de escritura</h2>
+          <button class="comments-drawer-close" id="comments-drawer-close" type="button" aria-label="Cerrar comentarios">×</button>
+        </div>
+        <div class="comments-list" id="deleted-entries-list" aria-live="polite">
+          <p class="comments-placeholder">No hay cambios registrados.</p>
+        </div>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <a class="back-link" href="../index.html">← Volver a la bienvenida</a>
+      <span>Mi espacio</span>
+    </footer>
+  </body>
+</html>
